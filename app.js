@@ -1,57 +1,19 @@
-const tg = window.Telegram?.WebApp;
-if (tg) {
-  tg.ready();
-  tg.expand();
-  document.getElementById('connection').textContent = 'Telegram Mini App';
-  document.documentElement.style.setProperty('--bg', tg.themeParams?.bg_color || '#111a23');
-}
-const $ = (id) => document.getElementById(id);
-const storageKey = 'giftoffers_demo_offers';
-const getOffers = () => { try { return JSON.parse(localStorage.getItem(storageKey) || '[]'); } catch { return []; } };
-const saveOffers = (items) => localStorage.setItem(storageKey, JSON.stringify(items));
-
-document.querySelectorAll('.tab').forEach(btn => btn.addEventListener('click', () => {
-  document.querySelectorAll('.tab').forEach(x => x.classList.toggle('active', x === btn));
-  document.querySelectorAll('.panel').forEach(x => x.classList.toggle('hidden', x.id !== btn.dataset.tab));
-  if (btn.dataset.tab === 'offers') renderOffers();
-}));
-
-$('offerForm').addEventListener('submit', (event) => {
-  event.preventDefault();
-  const amount = $('amount').value.trim();
-  if (!amount) return;
-  const offer = {
-    id: 'GO-' + crypto.randomUUID().replaceAll('-', '').slice(0, 10).toUpperCase(),
-    type: $('type').value,
-    amount,
-    details: $('details').value.trim(),
-    createdAt: new Date().toISOString(),
-    status: 'Создан (демо)'
-  };
-  const items = getOffers();
-  items.unshift(offer);
-  saveOffers(items);
-  $('created').classList.remove('hidden');
-  $('created').innerHTML = `<strong>Оффер создан</strong><div class="code"></div><button class="copy" type="button">Копировать код</button><p class="notice">Это демонстрационный идентификатор, не подтверждение сделки.</p>`;
-  $('created').querySelector('.code').textContent = offer.id;
-  $('created').querySelector('.copy').addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(offer.id); tg?.showAlert?.('Код скопирован'); }
-    catch { $('created').querySelector('.copy').textContent = offer.id; }
-  });
-  $('offerForm').reset();
-});
-function renderOffers() {
-  const items = getOffers();
-  if (!items.length) { $('offerList').className = 'empty'; $('offerList').textContent = 'Пока нет созданных предложений.'; return; }
-  $('offerList').className = '';
-  $('offerList').innerHTML = items.map(o => `<article class="offer"><b></b><small></small><p class="notice"></p></article>`).join('');
-  [...$('offerList').children].forEach((el, i) => {
-    const o = items[i];
-    el.querySelector('b').textContent = `${o.type} · ${o.amount}`;
-    el.querySelector('small').textContent = `${o.id} · ${new Date(o.createdAt).toLocaleString('ru-RU')}`;
-    el.querySelector('p').textContent = o.status + (o.details ? ' · ' + o.details : '');
-  });
-}
-$('clearData').addEventListener('click', () => {
-  if (confirm('Удалить локальную демо-историю?')) { saveOffers([]); renderOffers(); }
-});
+const tg=window.Telegram?.WebApp;tg?.ready();tg?.expand();
+const $=id=>document.getElementById(id), key='goffers_v2_history';
+let currency='Stars',hours=24,buttonColor='#20c86b';
+const load=()=>{try{return JSON.parse(localStorage.getItem(key)||'[]')}catch{return[]}};
+const save=x=>localStorage.setItem(key,JSON.stringify(x));
+document.querySelectorAll('[data-amount]').forEach(b=>b.onclick=()=>{$('amount').value=b.dataset.amount});
+document.querySelectorAll('[data-currency]').forEach(b=>b.onclick=()=>{currency=b.dataset.currency;document.querySelectorAll('[data-currency]').forEach(x=>x.classList.toggle('chosen',x===b))});
+document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-lang]').forEach(x=>x.classList.toggle('chosen',x===b))});
+document.querySelectorAll('[data-hours]').forEach(b=>b.onclick=()=>{hours=Number(b.dataset.hours);document.querySelectorAll('[data-hours]').forEach(x=>x.classList.toggle('selected',x===b))});
+document.querySelectorAll('[data-color]').forEach(b=>b.onclick=()=>{buttonColor=b.dataset.color;document.querySelectorAll('[data-color]').forEach(x=>x.classList.toggle('selected',x===b));document.documentElement.style.setProperty('--accent',buttonColor)});
+document.querySelectorAll('[data-bg]').forEach(b=>b.onclick=()=>{document.body.classList.toggle('light',b.dataset.bg==='light');document.querySelectorAll('[data-bg]').forEach(x=>x.classList.toggle('selected',x===b))});
+$('theme').onclick=()=>{document.body.classList.toggle('light');$('theme').textContent=document.body.classList.contains('light')?'☾ Тёмная':'☼ Светлая'};
+$('help').onclick=()=>{$('instructions').classList.toggle('hidden')};
+function render(){const a=load();$('history').innerHTML='';if(!a.length){$('history').textContent='Пока нет созданных офферов.';$('history').className='empty';return}$('history').className='';a.forEach(o=>{const d=document.createElement('div');d.className='item';const b=document.createElement('strong');b.textContent=`${o.amount} ${o.currency} · ${o.hash}`;const s=document.createElement('small');s.textContent=`Создан: ${new Date(o.created).toLocaleString('ru-RU')} · срок: ${o.hours} ч · демо-код`;d.append(b,s);$('history').append(d)})}
+$('refresh').onclick=render;
+$('create').onclick=()=>{const amount=Number($('amount').value);if(!Number.isFinite(amount)||amount<=0){tg?.showAlert?.('Укажи сумму больше нуля');return}const link=$('giftLink').value.trim();if(link&&!/^https:\/\//i.test(link)){tg?.showAlert?.('Ссылка должна начинаться с https://');return}
+const o={hash:'GO-'+crypto.randomUUID().replaceAll('-','').slice(0,12).toUpperCase(),amount,currency,hours,link,created:new Date().toISOString(),expires:new Date(Date.now()+hours*3600000).toISOString()};
+const a=load();a.unshift(o);save(a.slice(0,30));$('result').classList.remove('hidden');$('result').innerHTML='<b>Демо-оффер создан</b><div class="hash"></div><button class="copy">Копировать код</button><small class="hint">Код — только идентификатор записи. Он не подтверждает оплату, владение или передачу подарка.</small>';$('result').querySelector('.hash').textContent=o.hash;$('result').querySelector('.copy').onclick=async()=>{try{await navigator.clipboard.writeText(o.hash);tg?.showAlert?.('Код скопирован')}catch{tg?.showAlert?.('Не удалось скопировать код')}};render()};
+render();

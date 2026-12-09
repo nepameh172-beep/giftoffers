@@ -1,61 +1,53 @@
 <!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#111a23">
-  <title>GiftOffers</title>
-  <link rel="stylesheet" href="/style.css">
-  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111820"><title>GiftOffers</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
 <body>
-  <main class="app">
-    <header class="top">
-      <div class="brand"><div class="logo">G</div><div><h1>GiftOffers</h1><p>Создание предложений</p></div></div>
-      <span class="status" id="connection">Предпросмотр</span>
-    </header>
-
-    <nav class="tabs" aria-label="Разделы">
-      <button class="tab active" data-tab="create">Создать</button>
-      <button class="tab" data-tab="offers">Мои офферы</button>
-      <button class="tab" data-tab="settings">Настройки</button>
-    </nav>
-
-    <section id="create" class="panel">
-      <h2>Новый оффер</h2>
-      <p class="muted">Создай предложение и поделись его кодом.</p>
-      <form id="offerForm">
-        <label for="type">Тип предложения</label>
-        <select id="type">
-          <option value="Telegram Gift">Telegram Gift</option>
-          <option value="Telegram Stars">Telegram Stars</option>
-          <option value="TON">TON</option>
-        </select>
-        <label for="amount">Сумма или описание</label>
-        <input id="amount" maxlength="80" placeholder="Например: 100 Stars или подарок" required>
-        <label for="details">Дополнительная информация</label>
-        <textarea id="details" maxlength="300" rows="3" placeholder="Условия предложения (необязательно)"></textarea>
-        <button class="primary" type="submit">Создать оффер</button>
-      </form>
-      <div id="created" class="result hidden" aria-live="polite"></div>
-      <p class="notice">Демо-режим: код только идентифицирует запись. Он не подтверждает оплату, владение подарком или передачу актива.</p>
-    </section>
-
-    <section id="offers" class="panel hidden">
-      <h2>Мои офферы</h2>
-      <div id="offerList" class="empty">Пока нет созданных предложений.</div>
-    </section>
-
-    <section id="settings" class="panel hidden">
-      <h2>Настройки</h2>
-      <div class="setting"><span>Язык</span><strong>Русский</strong></div>
-      <div class="setting"><span>Тема</span><strong>Тёмная</strong></div>
-      <button id="clearData" class="secondary">Очистить демо-историю</button>
-      <p class="notice">Настройки сохраняются только в этом браузере на данном устройстве.</p>
-    </section>
-
-    <footer>GiftOffers · тестовая версия</footer>
-  </main>
-  <script src="/app.js"></script>
-</body>
-</html>
+<div class="wrap">
+<header><div class="brand"><span class="gift">🎁</span><div><b>Gift Offers</b><small>@OffersGift_robot</small></div></div><div class="head-actions"><button id="help">Инструкция</button><button id="theme">☼ Светлая</button></div></header>
+<section class="card">
+<div class="section-title"><b>Сумма предложения</b><span class="green">● Telegram Stars</span></div>
+<div class="amount-row"><input id="amount" inputmode="decimal" type="number" min="1" placeholder="500" value="500"><div class="currency"><button class="chosen" data-currency="Stars">⭐ Stars</button><button data-currency="TON">💎 TON</button></div></div>
+<div class="presets"><button data-amount="100">100</button><button data-amount="500">500</button><button data-amount="1000">1 000</button><button data-amount="2500">2 500</button><button data-amount="5000">5 000</button></div>
+</section>
+<section class="card">
+<b class="label-title">Язык интерфейса</b>
+<div class="languages"><button class="chosen" data-lang="RU">🇷🇺 RU</button><button data-lang="EN">🇬🇧 EN</button><button data-lang="UK">🇺🇦 UK</button><button data-lang="ZH">🇨🇳 ZH</button></div>
+</section>
+<section class="card">
+<div class="section-title"><b>Ссылка на подарок (NFT)</b><span class="green">● опционально</span></div>
+<textarea id="giftLink" rows="2" placeholder="https://t.me/nft/... или ссылка на подарок"></textarea>
+<small class="hint">Добавляй только ссылку, которую можешь проверить. Приложение не подтверждает владение подарком.</small>
+</section>
+<section class="card">
+<div class="section-title"><b>Оформление и параметры оффера</b><span class="green">Срок: 24 ч</span></div>
+<div class="subhead">Цвет фона интерфейса</div>
+<div class="choices" id="backgrounds"><button class="swatch selected" data-bg="dark">⚫ Чёрный</button><button class="swatch" data-bg="light">⚪ Белый</button></div>
+<div class="subhead">Цвет кнопок</div>
+<div class="colors">
+<button class="color selected" data-color="#20c86b"><i style="background:#20c86b"></i>Зелёный</button>
+<button class="color" data-color="#3989ed"><i style="background:#3989ed"></i>Синий</button>
+<button class="color" data-color="#ed454d"><i style="background:#ed454d"></i>Красный</button>
+<button class="color" data-color="#818b98"><i style="background:#818b98"></i>Обычный</button>
+</div>
+<div class="subhead">Время действия оффера</div>
+<div class="durations"><button data-hours="0.5">30 мин</button><button data-hours="1">1 час</button><button data-hours="3">3 часа</button><button data-hours="6">6 ч</button><button data-hours="12">12 часов</button><button class="selected" data-hours="24">24 часа</button></div>
+<button class="primary" id="create">Сформировать временный хеш</button>
+<div id="result" class="result hidden"></div>
+</section>
+<section class="card">
+<div class="section-title"><b>Последние хеши</b><button class="text-btn" id="refresh">Обновить</button></div>
+<div id="history" class="empty">Пока нет созданных офферов.</div>
+</section>
+<section class="card instructions hidden" id="instructions">
+<b>Как отправить оффер собеседнику</b>
+<p>1. Заполни сумму и параметры предложения.</p><p>2. Нажми «Сформировать временный хеш».</p><p>3. Скопируй код и отправь его собеседнику.</p><p>4. Перед любой оплатой отдельно проверь условия и сам подарок.</p>
+</section>
+<footer>GiftOffers · демонстрационный конструктор офферов</footer>
+</div>
+<script src="app.js"></script>
+</body></html>
