@@ -1,19 +1,228 @@
-const tg=window.Telegram?.WebApp;tg?.ready();tg?.expand();
-const $=id=>document.getElementById(id), key='goffers_v2_history';
-let currency='Stars',hours=24,buttonColor='#20c86b';
-const load=()=>{try{return JSON.parse(localStorage.getItem(key)||'[]')}catch{return[]}};
-const save=x=>localStorage.setItem(key,JSON.stringify(x));
-document.querySelectorAll('[data-amount]').forEach(b=>b.onclick=()=>{$('amount').value=b.dataset.amount});
-document.querySelectorAll('[data-currency]').forEach(b=>b.onclick=()=>{currency=b.dataset.currency;document.querySelectorAll('[data-currency]').forEach(x=>x.classList.toggle('chosen',x===b))});
-document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-lang]').forEach(x=>x.classList.toggle('chosen',x===b))});
-document.querySelectorAll('[data-hours]').forEach(b=>b.onclick=()=>{hours=Number(b.dataset.hours);document.querySelectorAll('[data-hours]').forEach(x=>x.classList.toggle('selected',x===b))});
-document.querySelectorAll('[data-color]').forEach(b=>b.onclick=()=>{buttonColor=b.dataset.color;document.querySelectorAll('[data-color]').forEach(x=>x.classList.toggle('selected',x===b));document.documentElement.style.setProperty('--accent',buttonColor)});
-document.querySelectorAll('[data-bg]').forEach(b=>b.onclick=()=>{document.body.classList.toggle('light',b.dataset.bg==='light');document.querySelectorAll('[data-bg]').forEach(x=>x.classList.toggle('selected',x===b))});
-$('theme').onclick=()=>{document.body.classList.toggle('light');$('theme').textContent=document.body.classList.contains('light')?'☾ Тёмная':'☼ Светлая'};
-$('help').onclick=()=>{$('instructions').classList.toggle('hidden')};
-function render(){const a=load();$('history').innerHTML='';if(!a.length){$('history').textContent='Пока нет созданных офферов.';$('history').className='empty';return}$('history').className='';a.forEach(o=>{const d=document.createElement('div');d.className='item';const b=document.createElement('strong');b.textContent=`${o.amount} ${o.currency} · ${o.hash}`;const s=document.createElement('small');s.textContent=`Создан: ${new Date(o.created).toLocaleString('ru-RU')} · срок: ${o.hours} ч · демо-код`;d.append(b,s);$('history').append(d)})}
-$('refresh').onclick=render;
-$('create').onclick=()=>{const amount=Number($('amount').value);if(!Number.isFinite(amount)||amount<=0){tg?.showAlert?.('Укажи сумму больше нуля');return}const link=$('giftLink').value.trim();if(link&&!/^https:\/\//i.test(link)){tg?.showAlert?.('Ссылка должна начинаться с https://');return}
-const o={hash:'GO-'+crypto.randomUUID().replaceAll('-','').slice(0,12).toUpperCase(),amount,currency,hours,link,created:new Date().toISOString(),expires:new Date(Date.now()+hours*3600000).toISOString()};
-const a=load();a.unshift(o);save(a.slice(0,30));$('result').classList.remove('hidden');$('result').innerHTML='<b>Демо-оффер создан</b><div class="hash"></div><button class="copy">Копировать код</button><small class="hint">Код — только идентификатор записи. Он не подтверждает оплату, владение или передачу подарка.</small>';$('result').querySelector('.hash').textContent=o.hash;$('result').querySelector('.copy').onclick=async()=>{try{await navigator.clipboard.writeText(o.hash);tg?.showAlert?.('Код скопирован')}catch{tg?.showAlert?.('Не удалось скопировать код')}};render()};
-render();
+const tg = window.Telegram?.WebApp;
+tg?.ready();
+tg?.expand();
+
+const API = 'https://giftoffers.lunafy.dev/api';
+const HISTORY_KEY = 'giftoffers_history_v1';
+const $ = id => document.getElementById(id);
+
+let currency = 'Stars';
+let hours = 24;
+let buttonColor = '#20c86b';
+let language = 'RU';
+let background = 'dark';
+
+const TEXT = {
+  RU: {
+    empty: 'Пока нет созданных офферов.', created: 'Демо-оффер создан',
+    copy: 'Копировать хеш', copied: 'Хеш скопирован', copyFail: 'Не удалось скопировать',
+    disclaimer: 'Хеш — только идентификатор записи. Он не подтверждает оплату, владение или передачу подарка.',
+    send: 'Для отправки в чате используй: @OffersGift_robot ХЕШ',
+    invalidAmount: 'Укажи сумму больше нуля', invalidLink: 'Ссылка должна начинаться с https://',
+    creating: 'Создаём…', create: 'Сформировать временный хеш',
+    failed: 'Не удалось создать оффер. Проверь подключение к серверу и попробуй ещё раз.',
+    createdAt: 'Создано', duration: 'срок'
+  },
+  EN: {
+    empty: 'No offers created yet.', created: 'Demo offer created',
+    copy: 'Copy hash', copied: 'Hash copied', copyFail: 'Could not copy the hash',
+    disclaimer: 'The hash is only a record identifier. It does not prove payment, ownership, or gift transfer.',
+    send: 'To send in chat, use: @OffersGift_robot HASH',
+    invalidAmount: 'Enter an amount greater than zero', invalidLink: 'The link must start with https://',
+    creating: 'Creating…', create: 'Create temporary hash',
+    failed: 'Could not create the offer. Check the server connection and try again.',
+    createdAt: 'Created', duration: 'duration'
+  },
+  UK: {
+    empty: 'Поки що немає створених оферів.', created: 'Демоофер створено',
+    copy: 'Копіювати хеш', copied: 'Хеш скопійовано', copyFail: 'Не вдалося скопіювати хеш',
+    disclaimer: 'Хеш — лише ідентифікатор запису. Він не підтверджує оплату, право власності чи передачу подарунка.',
+    send: 'Для надсилання в чаті використовуй: @OffersGift_robot ХЕШ',
+    invalidAmount: 'Вкажи суму більшу за нуль', invalidLink: 'Посилання має починатися з https://',
+    creating: 'Створюємо…', create: 'Створити тимчасовий хеш',
+    failed: 'Не вдалося створити офер. Перевір підключення до сервера та спробуй ще раз.',
+    createdAt: 'Створено', duration: 'термін'
+  },
+  ZH: {
+    empty: '尚未创建任何报价。', created: '演示报价已创建',
+    copy: '复制哈希', copied: '哈希已复制', copyFail: '无法复制哈希',
+    disclaimer: '哈希仅是记录标识符，不代表付款、所有权或礼物已转移。',
+    send: '在聊天中发送时使用：@OffersGift_robot HASH',
+    invalidAmount: '请输入大于零的金额', invalidLink: '链接必须以 https:// 开头',
+    creating: '正在创建…', create: '创建临时哈希',
+    failed: '无法创建报价。请检查服务器连接后重试。',
+    createdAt: '创建时间', duration: '有效期'
+  }
+};
+
+const t = key => (TEXT[language] || TEXT.RU)[key];
+const showAlert = message => {
+  if (tg?.showAlert) tg.showAlert(message);
+  else window.alert(message);
+};
+const setChosen = (selector, button) =>
+  document.querySelectorAll(selector).forEach(x => x.classList.toggle('chosen', x === button));
+
+function readHistory() {
+  try {
+    const value = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
+    return Array.isArray(value) ? value : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveHistory(items) {
+  try { localStorage.setItem(HISTORY_KEY, JSON.stringify(items.slice(0, 30))); }
+  catch (error) { console.warn('Could not save local offer history:', error); }
+}
+
+function renderHistory() {
+  const items = readHistory();
+  $('history').replaceChildren();
+  if (!items.length) {
+    $('history').textContent = t('empty');
+    $('history').className = 'empty';
+    return;
+  }
+  $('history').className = '';
+  items.forEach(o => {
+    const d = document.createElement('div');
+    d.className = 'item';
+    const b = document.createElement('strong');
+    b.textContent = `${o.amount} ${o.currency} · ${o.hash}`;
+    const s = document.createElement('small');
+    const created = o.created ? new Date(o.created).toLocaleString() : '—';
+    s.textContent = `${t('createdAt')}: ${created} · ${t('duration')}: ${o.hours} h`;
+    d.append(b, s);
+    $('history').append(d);
+  });
+}
+
+function showCreatedOffer(offer) {
+  $('result').classList.remove('hidden');
+  $('result').replaceChildren();
+
+  const heading = document.createElement('b');
+  heading.textContent = t('created');
+  const hash = document.createElement('div');
+  hash.className = 'hash';
+  hash.textContent = offer.hash;
+  const copy = document.createElement('button');
+  copy.className = 'copy';
+  copy.textContent = t('copy');
+  copy.onclick = async () => {
+    try {
+      if (navigator.clipboard?.writeText) await navigator.clipboard.writeText(offer.hash);
+      else throw new Error('Clipboard unavailable');
+      showAlert(t('copied'));
+    } catch {
+      showAlert(`${t('copyFail')}: ${offer.hash}`);
+    }
+  };
+  const disclaimer = document.createElement('small');
+  disclaimer.className = 'hint';
+  disclaimer.textContent = t('disclaimer');
+  const send = document.createElement('small');
+  send.className = 'hint';
+  send.textContent = t('send');
+  $('result').append(heading, hash, copy, disclaimer, send);
+}
+
+// Preset amount buttons.
+document.querySelectorAll('[data-amount]').forEach(button => {
+  button.onclick = () => { $('amount').value = button.dataset.amount; };
+});
+
+// Currency, language, expiration, button color and background controls.
+document.querySelectorAll('[data-currency]').forEach(button => {
+  button.onclick = () => { currency = button.dataset.currency; setChosen('[data-currency]', button); };
+});
+document.querySelectorAll('[data-lang]').forEach(button => {
+  button.onclick = () => {
+    language = button.dataset.lang;
+    setChosen('[data-lang]', button);
+    renderHistory();
+  };
+});
+document.querySelectorAll('[data-hours]').forEach(button => {
+  button.onclick = () => {
+    hours = Number(button.dataset.hours);
+    document.querySelectorAll('[data-hours]').forEach(x => x.classList.toggle('selected', x === button));
+  };
+});
+document.querySelectorAll('[data-color]').forEach(button => {
+  button.onclick = () => {
+    buttonColor = button.dataset.color;
+    document.querySelectorAll('[data-color]').forEach(x => x.classList.toggle('selected', x === button));
+    document.documentElement.style.setProperty('--accent', buttonColor);
+  };
+});
+document.querySelectorAll('[data-bg]').forEach(button => {
+  button.onclick = () => {
+    background = button.dataset.bg;
+    document.body.classList.toggle('light', background === 'light');
+    document.querySelectorAll('[data-bg]').forEach(x => x.classList.toggle('selected', x === button));
+  };
+});
+
+$('theme').onclick = () => {
+  background = document.body.classList.contains('light') ? 'dark' : 'light';
+  document.body.classList.toggle('light', background === 'light');
+  $('theme').textContent = background === 'light' ? '☾ Тёмная' : '☼ Светлая';
+  document.querySelectorAll('[data-bg]').forEach(x => x.classList.toggle('selected', x.dataset.bg === background));
+};
+$('help').onclick = () => $('instructions').classList.toggle('hidden');
+$('refresh').onclick = renderHistory;
+
+// Send offer settings to the server. The server creates and stores the real hash.
+$('create').onclick = async () => {
+  const amount = Number($('amount').value);
+  if (!Number.isFinite(amount) || amount <= 0) {
+    showAlert(t('invalidAmount'));
+    return;
+  }
+  const link = $('giftLink').value.trim();
+  if (link && !/^https:\/\//i.test(link)) {
+    showAlert(t('invalidLink'));
+    return;
+  }
+
+  const payload = { amount, currency, language, link, background, buttonColor, hours };
+  const createButton = $('create');
+  createButton.disabled = true;
+  createButton.textContent = t('creating');
+
+  try {
+    const response = await fetch(`${API}/offers`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    if (!response.ok) {
+      const detail = await response.text();
+      throw new Error(`API ${response.status}: ${detail}`);
+    }
+    const offer = await response.json();
+    if (!offer?.hash || !offer?.created || !offer?.expires) {
+      throw new Error('Unexpected API response');
+    }
+
+    const history = readHistory();
+    history.unshift({
+      hash: offer.hash, amount, currency, language, hours,
+      created: offer.created, expires: offer.expires
+    });
+    saveHistory(history);
+    showCreatedOffer(offer);
+    renderHistory();
+  } catch (error) {
+    console.error('GiftOffers API error:', error);
+    showAlert(t('failed'));
+  } finally {
+    createButton.disabled = false;
+    createButton.textContent = t('create');
+  }
+};
+
+renderHistory();
