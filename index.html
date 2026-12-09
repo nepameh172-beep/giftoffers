@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111a23">
+  <title>GiftOffers</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <div class="brand"><div class="logo">G</div><div><h1>GiftOffers</h1><p>Создание предложений</p></div></div>
+      <span class="status" id="connection">Предпросмотр</span>
+    </header>
+
+    <nav class="tabs" aria-label="Разделы">
+      <button class="tab active" data-tab="create">Создать</button>
+      <button class="tab" data-tab="offers">Мои офферы</button>
+      <button class="tab" data-tab="settings">Настройки</button>
+    </nav>
+
+    <section id="create" class="panel">
+      <h2>Новый оффер</h2>
+      <p class="muted">Создай предложение и поделись его кодом.</p>
+      <form id="offerForm">
+        <label for="type">Тип предложения</label>
+        <select id="type">
+          <option value="Telegram Gift">Telegram Gift</option>
+          <option value="Telegram Stars">Telegram Stars</option>
+          <option value="TON">TON</option>
+        </select>
+        <label for="amount">Сумма или описание</label>
+        <input id="amount" maxlength="80" placeholder="Например: 100 Stars или подарок" required>
+        <label for="details">Дополнительная информация</label>
+        <textarea id="details" maxlength="300" rows="3" placeholder="Условия предложения (необязательно)"></textarea>
+        <button class="primary" type="submit">Создать оффер</button>
+      </form>
+      <div id="created" class="result hidden" aria-live="polite"></div>
+      <p class="notice">Демо-режим: код только идентифицирует запись. Он не подтверждает оплату, владение подарком или передачу актива.</p>
+    </section>
+
+    <section id="offers" class="panel hidden">
+      <h2>Мои офферы</h2>
+      <div id="offerList" class="empty">Пока нет созданных предложений.</div>
+    </section>
+
+    <section id="settings" class="panel hidden">
+      <h2>Настройки</h2>
+      <div class="setting"><span>Язык</span><strong>Русский</strong></div>
+      <div class="setting"><span>Тема</span><strong>Тёмная</strong></div>
+      <button id="clearData" class="secondary">Очистить демо-историю</button>
+      <p class="notice">Настройки сохраняются только в этом браузере на данном устройстве.</p>
+    </section>
+
+    <footer>GiftOffers · тестовая версия</footer>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
