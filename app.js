@@ -19,6 +19,7 @@ const TEXT = {
     disclaimer: 'Хеш — только идентификатор записи. Он не подтверждает оплату, владение или передачу подарка.',
     send: 'Для отправки в чате используй: @OffersGift_robot ХЕШ',
     invalidAmount: 'Укажи сумму больше нуля', invalidLink: 'Ссылка должна начинаться с https://',
+    openTelegram: 'Открой GiftOffers через кнопку бота в Telegram, чтобы создать оффер от своего аккаунта.',
     creating: 'Создаём…', create: 'Сформировать временный хеш',
     failed: 'Не удалось создать оффер. Проверь подключение к серверу и попробуй ещё раз.',
     createdAt: 'Создано', duration: 'срок'
@@ -29,6 +30,7 @@ const TEXT = {
     disclaimer: 'The hash is only a record identifier. It does not prove payment, ownership, or gift transfer.',
     send: 'To send in chat, use: @OffersGift_robot HASH',
     invalidAmount: 'Enter an amount greater than zero', invalidLink: 'The link must start with https://',
+    openTelegram: 'Open GiftOffers using the bot button in Telegram to create an offer from your account.',
     creating: 'Creating…', create: 'Create temporary hash',
     failed: 'Could not create the offer. Check the server connection and try again.',
     createdAt: 'Created', duration: 'duration'
@@ -39,6 +41,7 @@ const TEXT = {
     disclaimer: 'Хеш — лише ідентифікатор запису. Він не підтверджує оплату, право власності чи передачу подарунка.',
     send: 'Для надсилання в чаті використовуй: @OffersGift_robot ХЕШ',
     invalidAmount: 'Вкажи суму більшу за нуль', invalidLink: 'Посилання має починатися з https://',
+    openTelegram: 'Відкрий GiftOffers через кнопку бота в Telegram, щоб створити офер від свого акаунта.',
     creating: 'Створюємо…', create: 'Створити тимчасовий хеш',
     failed: 'Не вдалося створити офер. Перевір підключення до сервера та спробуй ще раз.',
     createdAt: 'Створено', duration: 'термін'
@@ -49,6 +52,7 @@ const TEXT = {
     disclaimer: '哈希仅是记录标识符，不代表付款、所有权或礼物已转移。',
     send: '在聊天中发送时使用：@OffersGift_robot HASH',
     invalidAmount: '请输入大于零的金额', invalidLink: '链接必须以 https:// 开头',
+    openTelegram: '请通过 Telegram 机器人按钮打开 GiftOffers，以便使用你的账户创建报价。',
     creating: '正在创建…', create: '创建临时哈希',
     failed: '无法创建报价。请检查服务器连接后重试。',
     createdAt: '创建时间', duration: '有效期'
@@ -182,13 +186,20 @@ $('create').onclick = async () => {
     showAlert(t('invalidAmount'));
     return;
   }
+  // initData is signed by Telegram. The server verifies it and reads the real creator username.
+  const initData = tg?.initData || '';
+  if (!initData) {
+    showAlert(t('openTelegram'));
+    return;
+  }
+
   const link = $('giftLink').value.trim();
   if (link && !/^https:\/\//i.test(link)) {
     showAlert(t('invalidLink'));
     return;
   }
 
-  const payload = { amount, currency, language, link, background, buttonColor, hours };
+  const payload = { amount, currency, language, link, background, buttonColor, hours, initData };
   const createButton = $('create');
   createButton.disabled = true;
   createButton.textContent = t('creating');
