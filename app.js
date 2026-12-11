@@ -14,131 +14,77 @@ let background = 'dark';
 
 const TEXT = {
   RU: {
-    empty: 'Пока нет созданных офферов.',
-    created: 'Демо-оффер создан',
-    copy: 'Копировать хеш',
-    copied: 'Хеш скопирован',
-    copyFail: 'Не удалось скопировать',
+    empty: 'Пока нет созданных офферов.', created: 'Демо-оффер создан',
+    copy: 'Копировать команду', copied: 'Команда скопирована', copyFail: 'Не удалось скопировать',
     disclaimer: 'Хеш — только идентификатор записи. Он не подтверждает оплату, владение или передачу подарка.',
     send: 'Для отправки в чате используй: @OffersGift_robot ХЕШ',
-    invalidAmount: 'Укажи сумму больше нуля',
-    requiredLink: 'Сначала вставь ссылку на подарок NFT.',
-    invalidLink: 'Ссылка должна начинаться с https://',
+    invalidAmount: 'Укажи сумму больше нуля', requiredLink: 'Сначала вставь ссылку на подарок NFT.', invalidLink: 'Ссылка должна начинаться с https://',
     openTelegram: 'Открой GiftOffers через кнопку бота в Telegram, чтобы создать оффер от своего аккаунта.',
-    creating: 'Создаём…',
-    create: 'Сформировать временный хеш',
+    creating: 'Создаём…', create: 'Сформировать временный хеш',
     failed: 'Не удалось создать оффер. Проверь подключение к серверу и попробуй ещё раз.',
-    createdAt: 'Создано',
-    duration: 'срок',
-    clear: 'Очистить',
-    confirmClear: 'Очистить всю историю хешей?'
+    createdAt: 'Создано', duration: 'срок',
+    clear: 'Очистить', confirmClear: 'Очистить всю историю хешей?'
   },
-
   EN: {
-    empty: 'No offers created yet.',
-    created: 'Demo offer created',
-    copy: 'Copy hash',
-    copied: 'Hash copied',
-    copyFail: 'Could not copy the hash',
+    empty: 'No offers created yet.', created: 'Demo offer created',
+    copy: 'Copy command', copied: 'Command copied', copyFail: 'Could not copy the hash',
     disclaimer: 'The hash is only a record identifier. It does not prove payment, ownership, or gift transfer.',
     send: 'To send in chat, use: @OffersGift_robot HASH',
-    invalidAmount: 'Enter an amount greater than zero',
-    requiredLink: 'Please enter the NFT gift link first.',
-    invalidLink: 'The link must start with https://',
+    invalidAmount: 'Enter an amount greater than zero', requiredLink: 'Please enter the NFT gift link first.', invalidLink: 'The link must start with https://',
     openTelegram: 'Open GiftOffers using the bot button in Telegram to create an offer from your account.',
-    creating: 'Creating…',
-    create: 'Create temporary hash',
+    creating: 'Creating…', create: 'Create temporary hash',
     failed: 'Could not create the offer. Check the server connection and try again.',
-    createdAt: 'Created',
-    duration: 'duration',
-    clear: 'Clear',
-    confirmClear: 'Clear the entire hash history?'
+    createdAt: 'Created', duration: 'duration',
+    clear: 'Clear', confirmClear: 'Clear the entire hash history?'
   },
-
   UK: {
-    empty: 'Поки що немає створених оферів.',
-    created: 'Демоофер створено',
-    copy: 'Копіювати хеш',
-    copied: 'Хеш скопійовано',
-    copyFail: 'Не вдалося скопіювати хеш',
+    empty: 'Поки що немає створених оферів.', created: 'Демоофер створено',
+    copy: 'Копіювати команду', copied: 'Команду скопійовано', copyFail: 'Не вдалося скопіювати хеш',
     disclaimer: 'Хеш — лише ідентифікатор запису. Він не підтверджує оплату, право власності чи передачу подарунка.',
     send: 'Для надсилання в чаті використовуй: @OffersGift_robot ХЕШ',
-    invalidAmount: 'Вкажи суму більшу за нуль',
-    requiredLink: 'Спочатку встав посилання на подарунок NFT.',
-    invalidLink: 'Посилання має починатися з https://',
+    invalidAmount: 'Вкажи суму більшу за нуль', requiredLink: 'Спочатку встав посилання на подарунок NFT.', invalidLink: 'Посилання має починатися з https://',
     openTelegram: 'Відкрий GiftOffers через кнопку бота в Telegram, щоб створити офер від свого акаунта.',
-    creating: 'Створюємо…',
-    create: 'Створити тимчасовий хеш',
+    creating: 'Створюємо…', create: 'Створити тимчасовий хеш',
     failed: 'Не вдалося створити офер. Перевір підключення до сервера та спробуй ще раз.',
-    createdAt: 'Створено',
-    duration: 'термін',
-    clear: 'Очистити',
-    confirmClear: 'Очистити всю історію хешів?'
+    createdAt: 'Створено', duration: 'термін',
+    clear: 'Очистити', confirmClear: 'Очистити всю історію хешів?'
   },
-
   ZH: {
-    empty: '尚未创建任何报价。',
-    created: '演示报价已创建',
-    copy: '复制哈希',
-    copied: '哈希已复制',
-    copyFail: '无法复制哈希',
+    empty: '尚未创建任何报价。', created: '演示报价已创建',
+    copy: '复制命令', copied: '命令已复制', copyFail: '无法复制哈希',
     disclaimer: '哈希仅是记录标识符，不代表付款、所有权或礼物已转移。',
     send: '在聊天中发送时使用：@OffersGift_robot HASH',
-    invalidAmount: '请输入大于零的金额',
-    requiredLink: '请先输入 NFT 礼物链接。',
-    invalidLink: '链接必须以 https:// 开头',
+    invalidAmount: '请输入大于零的金额', requiredLink: '请先输入 NFT 礼物链接。', invalidLink: '链接必须以 https:// 开头',
     openTelegram: '请通过 Telegram 机器人按钮打开 GiftOffers，以便使用你的账户创建报价。',
-    creating: '正在创建…',
-    create: '创建临时哈希',
+    creating: '正在创建…', create: '创建临时哈希',
     failed: '无法创建报价。请检查服务器连接后重试。',
-    createdAt: '创建时间',
-    duration: '有效期',
-    clear: '清空',
-    confirmClear: '清空全部哈希历史记录？'
+    createdAt: '创建时间', duration: '有效期',
+    clear: '清空', confirmClear: '清空全部哈希历史记录？'
   }
 };
 
 const t = key => (TEXT[language] || TEXT.RU)[key];
-
 const showAlert = message => {
-  if (tg?.showAlert) {
-    tg.showAlert(message);
-  } else {
-    window.alert(message);
-  }
+  if (tg?.showAlert) tg.showAlert(message);
+  else window.alert(message);
 };
-
 const setChosen = (selector, button) =>
-  document.querySelectorAll(selector).forEach(x =>
-    x.classList.toggle('chosen', x === button)
-  );
+  document.querySelectorAll(selector).forEach(x => x.classList.toggle('chosen', x === button));
 
-// Чтение истории.
 function readHistory() {
   try {
-    const value = JSON.parse(
-      localStorage.getItem(HISTORY_KEY) || '[]'
-    );
-
+    const value = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
     return Array.isArray(value) ? value : [];
   } catch {
     return [];
   }
 }
 
-// Сохранение истории.
 function saveHistory(items) {
-  try {
-    localStorage.setItem(
-      HISTORY_KEY,
-      JSON.stringify(items.slice(0, 30))
-    );
-  } catch (error) {
-    console.warn('Could not save local offer history:', error);
-  }
+  try { localStorage.setItem(HISTORY_KEY, JSON.stringify(items.slice(0, 30))); }
+  catch (error) { console.warn('Could not save local offer history:', error); }
 }
 
-// Отображение истории хешей.
 function renderHistory() {
   const items = readHistory();
   $('history').replaceChildren();
@@ -191,12 +137,8 @@ function renderHistory() {
     b.style.overflowWrap = 'anywhere';
 
     const s = document.createElement('small');
-    const created = o.created
-      ? new Date(o.created).toLocaleString()
-      : '—';
-
-    s.textContent =
-      `${t('createdAt')}: ${created} · ${t('duration')}: ${o.hours} h`;
+    const created = o.created ? new Date(o.created).toLocaleString() : '—';
+    s.textContent = `${t('createdAt')}: ${created} · ${t('duration')}: ${o.hours} h`;
 
     const del = document.createElement('button');
     del.type = 'button';
@@ -204,7 +146,6 @@ function renderHistory() {
     del.textContent = '🗑';
     del.title = deleteLabels[language] || deleteLabels.RU;
     del.setAttribute('aria-label', del.title);
-
     del.style.backgroundColor = '#d93645';
     del.style.color = '#ffffff';
     del.style.border = 'none';
@@ -216,14 +157,10 @@ function renderHistory() {
     del.style.cursor = 'pointer';
 
     del.onclick = () => {
-      const message =
-        confirmLabels[language] || confirmLabels.RU;
+      const message = confirmLabels[language] || confirmLabels.RU;
 
       const removeItem = () => {
-        const updated = readHistory().filter(
-          item => item.hash !== o.hash
-        );
-
+        const updated = readHistory().filter(item => item.hash !== o.hash);
         saveHistory(updated);
         renderHistory();
       };
@@ -240,12 +177,10 @@ function renderHistory() {
     info.append(b, s);
     row.append(info, del);
     d.append(row);
-
     $('history').append(d);
   });
 }
 
-// Отображение созданного оффера.
 function showCreatedOffer(offer) {
   $('result').classList.remove('hidden');
   $('result').replaceChildren();
@@ -253,25 +188,29 @@ function showCreatedOffer(offer) {
   const heading = document.createElement('b');
   heading.textContent = t('created');
 
+  // Готовая команда для отправки через inline-бота.
+  const botCommand = `@OffersGift_robot ${offer.hash}`;
+
   const hash = document.createElement('div');
   hash.className = 'hash';
-  hash.textContent = offer.hash;
+  hash.textContent = botCommand;
 
   const copy = document.createElement('button');
   copy.className = 'copy';
   copy.textContent = t('copy');
 
+  // Копируется юзернейм вместе с хешем.
   copy.onclick = async () => {
     try {
       if (navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText(offer.hash);
+        await navigator.clipboard.writeText(botCommand);
       } else {
         throw new Error('Clipboard unavailable');
       }
 
       showAlert(t('copied'));
     } catch {
-      showAlert(`${t('copyFail')}: ${offer.hash}`);
+      showAlert(`${t('copyFail')}: ${botCommand}`);
     }
   };
 
@@ -283,23 +222,15 @@ function showCreatedOffer(offer) {
   send.className = 'hint';
   send.textContent = t('send');
 
-  $('result').append(
-    heading,
-    hash,
-    copy,
-    disclaimer,
-    send
-  );
+  $('result').append(heading, hash, copy, disclaimer, send);
 }
 
-// Кнопки готовых сумм.
+// Preset amount buttons.
 document.querySelectorAll('[data-amount]').forEach(button => {
-  button.onclick = () => {
-    $('amount').value = button.dataset.amount;
-  };
+  button.onclick = () => { $('amount').value = button.dataset.amount; };
 });
 
-// Выбор валюты.
+// Currency, language, expiration, button color and background controls.
 document.querySelectorAll('[data-currency]').forEach(button => {
   button.onclick = () => {
     currency = button.dataset.currency;
@@ -307,7 +238,6 @@ document.querySelectorAll('[data-currency]').forEach(button => {
   };
 });
 
-// Выбор языка.
 document.querySelectorAll('[data-lang]').forEach(button => {
   button.onclick = () => {
     language = button.dataset.lang;
@@ -316,72 +246,46 @@ document.querySelectorAll('[data-lang]').forEach(button => {
   };
 });
 
-// Время действия оффера.
 document.querySelectorAll('[data-hours]').forEach(button => {
   button.onclick = () => {
     hours = Number(button.dataset.hours);
-
     document.querySelectorAll('[data-hours]').forEach(x =>
       x.classList.toggle('selected', x === button)
     );
   };
 });
 
-// Выбор цвета кнопок, если соответствующие элементы присутствуют.
 document.querySelectorAll('[data-color]').forEach(button => {
   button.onclick = () => {
     buttonColor = button.dataset.color;
-
     document.querySelectorAll('[data-color]').forEach(x =>
       x.classList.toggle('selected', x === button)
     );
-
-    document.documentElement.style.setProperty(
-      '--accent',
-      buttonColor
-    );
+    document.documentElement.style.setProperty('--accent', buttonColor);
   };
 });
 
-// Выбор фона, если соответствующие элементы присутствуют.
 document.querySelectorAll('[data-bg]').forEach(button => {
   button.onclick = () => {
     background = button.dataset.bg;
-
-    document.body.classList.toggle(
-      'light',
-      background === 'light'
-    );
-
+    document.body.classList.toggle('light', background === 'light');
     document.querySelectorAll('[data-bg]').forEach(x =>
       x.classList.toggle('selected', x === button)
     );
   };
 });
 
-// Переключение светлой и тёмной темы.
 $('theme').onclick = () => {
-  background = document.body.classList.contains('light')
-    ? 'dark'
-    : 'light';
-
-  document.body.classList.toggle(
-    'light',
-    background === 'light'
-  );
-
-  $('theme').textContent =
-    background === 'light' ? '☾ Тёмная' : '☼ Светлая';
+  background = document.body.classList.contains('light') ? 'dark' : 'light';
+  document.body.classList.toggle('light', background === 'light');
+  $('theme').textContent = background === 'light' ? '☾ Тёмная' : '☼ Светлая';
 
   document.querySelectorAll('[data-bg]').forEach(x =>
-    x.classList.toggle(
-      'selected',
-      x.dataset.bg === background
-    )
+    x.classList.toggle('selected', x.dataset.bg === background)
   );
 };
 
-// Всплывающее окно инструкции.
+// Animated instructions popup.
 const instructionPopup = $('instructions');
 const closeInstructions = $('closeInstructions');
 
@@ -395,27 +299,19 @@ const hideInstructions = () => {
   instructionPopup?.setAttribute('aria-hidden', 'true');
 };
 
-closeInstructions?.addEventListener(
-  'click',
-  hideInstructions
-);
+closeInstructions?.addEventListener('click', hideInstructions);
 
 instructionPopup?.addEventListener('click', event => {
-  if (event.target === instructionPopup) {
-    hideInstructions();
-  }
+  if (event.target === instructionPopup) hideInstructions();
 });
 
 document.addEventListener('keydown', event => {
-  if (event.key === 'Escape') {
-    hideInstructions();
-  }
+  if (event.key === 'Escape') hideInstructions();
 });
 
-// Кнопка обновления истории.
 $('refresh').onclick = renderHistory;
 
-// Полная очистка истории после подтверждения.
+// Clear the complete local offer history after confirmation.
 $('clearHistory')?.addEventListener('click', () => {
   const items = readHistory();
 
@@ -438,7 +334,7 @@ $('clearHistory')?.addEventListener('click', () => {
   }
 });
 
-// Создание оффера на сервере.
+// Send offer settings to the server. The server creates and stores the real hash.
 $('create').onclick = async () => {
   const amount = Number($('amount').value);
 
@@ -447,7 +343,7 @@ $('create').onclick = async () => {
     return;
   }
 
-  // Ссылка на NFT обязательна.
+  // The NFT gift link is required before creating an offer hash.
   const linkInput = $('giftLink');
   const link = linkInput.value.trim();
 
@@ -463,7 +359,7 @@ $('create').onclick = async () => {
     return;
   }
 
-  // Проверка данных Telegram.
+  // Telegram initData is verified by the server.
   const initData = tg?.initData || '';
 
   if (!initData) {
@@ -532,5 +428,4 @@ $('create').onclick = async () => {
   }
 };
 
-// Первоначальное отображение истории.
 renderHistory();
