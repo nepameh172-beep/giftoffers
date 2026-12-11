@@ -60,12 +60,16 @@ const TEXT = {
 };
 
 const t = key => (TEXT[language] || TEXT.RU)[key];
+
 const showAlert = message => {
   if (tg?.showAlert) tg.showAlert(message);
   else window.alert(message);
 };
+
 const setChosen = (selector, button) =>
-  document.querySelectorAll(selector).forEach(x => x.classList.toggle('chosen', x === button));
+  document.querySelectorAll(selector).forEach(x =>
+    x.classList.toggle('chosen', x === button)
+  );
 
 function readHistory() {
   try {
@@ -77,10 +81,12 @@ function readHistory() {
 }
 
 function saveHistory(items) {
-  try { localStorage.setItem(HISTORY_KEY, JSON.stringify(items.slice(0, 30))); }
-  catch (error) { console.warn('Could not save local offer history:', error); }
+  try {
+    localStorage.setItem(HISTORY_KEY, JSON.stringify(items.slice(0, 30)));
+  } catch (error) {
+    console.warn('Could not save local offer history:', error);
+  }
 }
-
 
 function renderHistory() {
   const items = readHistory();
@@ -112,40 +118,64 @@ function renderHistory() {
     const d = document.createElement('div');
     d.className = 'item';
 
-    const top = document.createElement('div');
-    top.style.display = 'flex';
-    top.style.alignItems = 'center';
-    top.style.justifyContent = 'space-between';
-    top.style.gap = '10px';
+    // Строка содержит и хеш, и дату.
+    // Корзина центрируется относительно всей записи.
+    const row = document.createElement('div');
+    row.className = 'history-row';
+    row.style.display = 'flex';
+    row.style.alignItems = 'center';
+    row.style.justifyContent = 'space-between';
+    row.style.gap = '12px';
+
+    const info = document.createElement('div');
+    info.className = 'history-info';
+    info.style.display = 'flex';
+    info.style.flexDirection = 'column';
+    info.style.justifyContent = 'center';
+    info.style.gap = '8px';
+    info.style.minWidth = '0';
+    info.style.flex = '1';
 
     const b = document.createElement('strong');
     b.textContent = `${o.amount} ${o.currency} · ${o.hash}`;
     b.style.minWidth = '0';
     b.style.overflowWrap = 'anywhere';
 
+    const s = document.createElement('small');
+    const created = o.created
+      ? new Date(o.created).toLocaleString()
+      : '—';
+
+    s.textContent =
+      `${t('createdAt')}: ${created} · ${t('duration')}: ${o.hours} h`;
+
     const del = document.createElement('button');
     del.type = 'button';
+    del.className = 'history-delete';
     del.textContent = '🗑';
-    del.title = deleteLabels[language] || 'Удалить';
+    del.title = deleteLabels[language] || deleteLabels.RU;
     del.setAttribute('aria-label', del.title);
-    del.style.background = '#d93645';
-    del.style.color = '#fff';
+    del.style.backgroundColor = '#d93645';
+    del.style.color = '#ffffff';
     del.style.border = 'none';
-    del.style.borderRadius = '10px';
-    del.style.padding = '9px 12px';
-    del.style.fontSize = '17px';
+    del.style.borderRadius = '12px';
+    del.style.padding = '12px 15px';
+    del.style.fontSize = '20px';
     del.style.lineHeight = '1';
     del.style.flexShrink = '0';
     del.style.cursor = 'pointer';
 
     del.onclick = () => {
+      const message =
+        confirmLabels[language] || confirmLabels.RU;
+
       const removeItem = () => {
-        const updated = readHistory().filter(item => item.hash !== o.hash);
+        const updated = readHistory().filter(
+          item => item.hash !== o.hash
+        );
         saveHistory(updated);
         renderHistory();
       };
-
-      const message = confirmLabels[language] || confirmLabels.RU;
 
       if (tg?.showConfirm) {
         tg.showConfirm(message, confirmed => {
@@ -156,17 +186,9 @@ function renderHistory() {
       }
     };
 
-    top.append(b, del);
-
-    const s = document.createElement('small');
-    const created = o.created
-      ? new Date(o.created).toLocaleString()
-      : '—';
-
-    s.textContent =
-      `${t('createdAt')}: ${created} · ${t('duration')}: ${o.hours} h`;
-
-    d.append(top, s);
+    info.append(b, s);
+    row.append(info, del);
+    d.append(row);
     $('history').append(d);
   });
 }
@@ -177,39 +199,55 @@ function showCreatedOffer(offer) {
 
   const heading = document.createElement('b');
   heading.textContent = t('created');
+
   const hash = document.createElement('div');
   hash.className = 'hash';
   hash.textContent = offer.hash;
+
   const copy = document.createElement('button');
   copy.className = 'copy';
   copy.textContent = t('copy');
+
   copy.onclick = async () => {
     try {
-      if (navigator.clipboard?.writeText) await navigator.clipboard.writeText(offer.hash);
-      else throw new Error('Clipboard unavailable');
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(offer.hash);
+      } else {
+        throw new Error('Clipboard unavailable');
+      }
       showAlert(t('copied'));
     } catch {
       showAlert(`${t('copyFail')}: ${offer.hash}`);
     }
   };
+
   const disclaimer = document.createElement('small');
   disclaimer.className = 'hint';
   disclaimer.textContent = t('disclaimer');
+
   const send = document.createElement('small');
   send.className = 'hint';
   send.textContent = t('send');
+
   $('result').append(heading, hash, copy, disclaimer, send);
 }
 
 // Preset amount buttons.
 document.querySelectorAll('[data-amount]').forEach(button => {
-  button.onclick = () => { $('amount').value = button.dataset.amount; };
+  button.onclick = () => {
+    $('amount').value = button.dataset.amount;
+  };
 });
 
-// Currency, language, expiration, button color and background controls.
+// Currency controls.
 document.querySelectorAll('[data-currency]').forEach(button => {
-  button.onclick = () => { currency = button.dataset.currency; setChosen('[data-currency]', button); };
+  button.onclick = () => {
+    currency = button.dataset.currency;
+    setChosen('[data-currency]', button);
+  };
 });
+
+// Language controls.
 document.querySelectorAll('[data-lang]').forEach(button => {
   button.onclick = () => {
     language = button.dataset.lang;
@@ -217,57 +255,94 @@ document.querySelectorAll('[data-lang]').forEach(button => {
     renderHistory();
   };
 });
+
+// Expiration controls.
 document.querySelectorAll('[data-hours]').forEach(button => {
   button.onclick = () => {
     hours = Number(button.dataset.hours);
-    document.querySelectorAll('[data-hours]').forEach(x => x.classList.toggle('selected', x === button));
+    document.querySelectorAll('[data-hours]').forEach(x =>
+      x.classList.toggle('selected', x === button)
+    );
   };
 });
+
+// Button color controls.
 document.querySelectorAll('[data-color]').forEach(button => {
   button.onclick = () => {
     buttonColor = button.dataset.color;
-    document.querySelectorAll('[data-color]').forEach(x => x.classList.toggle('selected', x === button));
+    document.querySelectorAll('[data-color]').forEach(x =>
+      x.classList.toggle('selected', x === button)
+    );
     document.documentElement.style.setProperty('--accent', buttonColor);
   };
 });
+
+// Background controls.
 document.querySelectorAll('[data-bg]').forEach(button => {
   button.onclick = () => {
     background = button.dataset.bg;
     document.body.classList.toggle('light', background === 'light');
-    document.querySelectorAll('[data-bg]').forEach(x => x.classList.toggle('selected', x === button));
+    document.querySelectorAll('[data-bg]').forEach(x =>
+      x.classList.toggle('selected', x === button)
+    );
   };
 });
 
+// Main theme switch.
 $('theme').onclick = () => {
-  background = document.body.classList.contains('light') ? 'dark' : 'light';
+  background = document.body.classList.contains('light')
+    ? 'dark'
+    : 'light';
+
   document.body.classList.toggle('light', background === 'light');
-  $('theme').textContent = background === 'light' ? '☾ Тёмная' : '☼ Светлая';
-  document.querySelectorAll('[data-bg]').forEach(x => x.classList.toggle('selected', x.dataset.bg === background));
+
+  $('theme').textContent =
+    background === 'light' ? '☾ Тёмная' : '☼ Светлая';
+
+  document.querySelectorAll('[data-bg]').forEach(x =>
+    x.classList.toggle('selected', x.dataset.bg === background)
+  );
 };
-$('help').onclick = () => $('instructions').classList.toggle('hidden');
+
+$('help').onclick = () =>
+  $('instructions').classList.toggle('hidden');
+
 $('refresh').onclick = renderHistory;
 
-// Send offer settings to the server. The server creates and stores the real hash.
+// Create offer on the server.
 $('create').onclick = async () => {
   const amount = Number($('amount').value);
+
   if (!Number.isFinite(amount) || amount <= 0) {
     showAlert(t('invalidAmount'));
     return;
   }
-  // initData is signed by Telegram. The server verifies it and reads the real creator username.
+
   const initData = tg?.initData || '';
+
   if (!initData) {
     showAlert(t('openTelegram'));
     return;
   }
 
   const link = $('giftLink').value.trim();
+
   if (link && !/^https:\/\//i.test(link)) {
     showAlert(t('invalidLink'));
     return;
   }
 
-  const payload = { amount, currency, language, link, background, buttonColor, hours, initData };
+  const payload = {
+    amount,
+    currency,
+    language,
+    link,
+    background,
+    buttonColor,
+    hours,
+    initData
+  };
+
   const createButton = $('create');
   createButton.disabled = true;
   createButton.textContent = t('creating');
@@ -275,29 +350,43 @@ $('create').onclick = async () => {
   try {
     const response = await fetch(`${API}/offers`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json'
+      },
       body: JSON.stringify(payload)
     });
+
     if (!response.ok) {
       const detail = await response.text();
       throw new Error(`API ${response.status}: ${detail}`);
     }
+
     const offer = await response.json();
+
     if (!offer?.hash || !offer?.created || !offer?.expires) {
       throw new Error('Unexpected API response');
     }
 
     const history = readHistory();
+
     history.unshift({
-      hash: offer.hash, amount, currency, language, hours,
-      created: offer.created, expires: offer.expires
+      hash: offer.hash,
+      amount,
+      currency,
+      language,
+      hours,
+      created: offer.created,
+      expires: offer.expires
     });
+
     saveHistory(history);
     showCreatedOffer(offer);
     renderHistory();
+
   } catch (error) {
     console.error('GiftOffers API error:', error);
     showAlert(t('failed'));
+
   } finally {
     createButton.disabled = false;
     createButton.textContent = t('create');
