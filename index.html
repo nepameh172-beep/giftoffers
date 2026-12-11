@@ -100,16 +100,35 @@
   <div id="history" class="empty">Пока нет созданных офферов.</div>
 </section>
 
-<section class="card instructions hidden" id="instructions">
-  <b>Как отправить оффер собеседнику</b>
-  <p>1. Заполни сумму и параметры предложения.</p>
-  <p>2. Нажми «Сформировать временный хеш».</p>
-  <p>3. Скопируй код и отправь его собеседнику.</p>
-  <p>4. Перед любой оплатой отдельно проверь условия и сам подарок.</p>
-</section>
-
 <footer>GiftOffers · демонстрационный конструктор офферов</footer>
 
+</div>
+
+<!-- Всплывающее окно инструкции -->
+<div class="instruction-overlay" id="instructions" aria-hidden="true">
+  <div class="instruction-modal" role="dialog" aria-modal="true" aria-labelledby="instructionTitle">
+
+    <div class="instruction-header">
+      <b id="instructionTitle">Как отправить оффер собеседнику</b>
+      <button type="button" id="closeInstructions" aria-label="Закрыть">✕</button>
+    </div>
+
+    <div class="instruction-step">
+      <span class="step-number">1</span>
+      <p>Укажите <b>сумму</b>, выберите <b>валюту</b> (Stars или TON), <b>язык</b> карточки и вставьте <b>ссылку на NFT</b>.</p>
+    </div>
+
+    <div class="instruction-step">
+      <span class="step-number">2</span>
+      <p>При необходимости выберите <b>тему интерфейса</b> (белая/чёрная) и <b>время длительности оффера</b> (по умолчанию 6 ч).</p>
+    </div>
+
+    <div class="instruction-step">
+      <span class="step-number">3</span>
+      <p>Нажмите <b>«Сформировать хеш»</b>, скопируйте команду вида <code>...</code> и вставьте её в личный чат с человеком.</p>
+    </div>
+
+  </div>
 </div>
 
 <script src="app.js"></script>
