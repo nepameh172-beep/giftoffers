@@ -61,7 +61,7 @@
 <section class="card">
   <div class="section-title">
     <b>Ссылка на подарок (NFT)</b>
-    <span class="green">● опционально</span>
+    <span class="green">● обязательно</span>
   </div>
 
   <textarea id="giftLink" rows="2" placeholder="https://t.me/nft/... или ссылка на подарок"></textarea>
@@ -95,8 +95,12 @@
 <section class="card">
   <div class="section-title">
     <b>Последние хеши</b>
-    <button class="text-btn" id="refresh">Обновить</button>
+    <div class="history-actions">
+      <button class="text-btn history-action" id="clearHistory" type="button">Очистить</button>
+      <button class="text-btn history-action" id="refresh" type="button">Обновить</button>
+    </div>
   </div>
+
   <div id="history" class="empty">Пока нет созданных офферов.</div>
 </section>
 
