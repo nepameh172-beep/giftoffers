@@ -23,4 +23,103 @@ body * {
     transition-duration: 0.01ms;
   }
 }
+/* Всплывающее окно инструкции */
+.instruction-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: max(76px, env(safe-area-inset-top) + 58px) 16px 24px;
+  background: rgba(0, 0, 0, 0.58);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
 
+.instruction-overlay.open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.instruction-modal {
+  width: 100%;
+  max-width: 620px;
+  max-height: calc(100dvh - 110px);
+  overflow-y: auto;
+  padding: 18px;
+  border-radius: 18px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  color: var(--text);
+  transform: translateY(-35px);
+  opacity: 0;
+  transition: transform 0.38s cubic-bezier(.2,.8,.2,1), opacity 0.3s ease;
+}
+
+.instruction-overlay.open .instruction-modal {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.instruction-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+  font-size: 17px;
+}
+
+.instruction-header button {
+  flex-shrink: 0;
+  background: var(--field);
+  color: var(--muted);
+  border-radius: 9px;
+  padding: 7px 10px;
+}
+
+.instruction-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  margin: 14px 0;
+}
+
+.step-number {
+  min-width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  background: var(--field);
+  color: var(--muted);
+}
+
+.instruction-step p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.instruction-step b {
+  color: var(--text);
+}
+
+.instruction-step code {
+  background: var(--field);
+  color: var(--text);
+  padding: 3px 7px;
+  border-radius: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .instruction-overlay,
+  .instruction-modal {
+    transition-duration: 0.01ms;
+  }
+}
