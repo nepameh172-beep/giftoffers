@@ -81,24 +81,92 @@ function saveHistory(items) {
   catch (error) { console.warn('Could not save local offer history:', error); }
 }
 
+
 function renderHistory() {
   const items = readHistory();
   $('history').replaceChildren();
+
   if (!items.length) {
     $('history').textContent = t('empty');
     $('history').className = 'empty';
     return;
   }
+
   $('history').className = '';
+
+  const deleteLabels = {
+    RU: 'Удалить',
+    EN: 'Delete',
+    UK: 'Видалити',
+    ZH: '删除'
+  };
+
+  const confirmLabels = {
+    RU: 'Удалить этот хеш из истории?',
+    EN: 'Delete this hash from history?',
+    UK: 'Видалити цей хеш з історії?',
+    ZH: '从历史记录中删除此哈希？'
+  };
+
   items.forEach(o => {
     const d = document.createElement('div');
     d.className = 'item';
+
+    const top = document.createElement('div');
+    top.style.display = 'flex';
+    top.style.alignItems = 'center';
+    top.style.justifyContent = 'space-between';
+    top.style.gap = '10px';
+
     const b = document.createElement('strong');
     b.textContent = `${o.amount} ${o.currency} · ${o.hash}`;
+    b.style.minWidth = '0';
+    b.style.overflowWrap = 'anywhere';
+
+    const del = document.createElement('button');
+    del.type = 'button';
+    del.textContent = '🗑';
+    del.title = deleteLabels[language] || 'Удалить';
+    del.setAttribute('aria-label', del.title);
+    del.style.background = '#d93645';
+    del.style.color = '#fff';
+    del.style.border = 'none';
+    del.style.borderRadius = '10px';
+    del.style.padding = '9px 12px';
+    del.style.fontSize = '17px';
+    del.style.lineHeight = '1';
+    del.style.flexShrink = '0';
+    del.style.cursor = 'pointer';
+
+    del.onclick = () => {
+      const removeItem = () => {
+        const updated = readHistory().filter(item => item.hash !== o.hash);
+        saveHistory(updated);
+        renderHistory();
+      };
+
+      const message = confirmLabels[language] || confirmLabels.RU;
+
+      if (tg?.showConfirm) {
+        tg.showConfirm(message, confirmed => {
+          if (confirmed) removeItem();
+        });
+      } else if (window.confirm(message)) {
+        removeItem();
+      }
+    };
+
+    top.append(b, del);
+
     const s = document.createElement('small');
-    const created = o.created ? new Date(o.created).toLocaleString() : '—';
-    s.textContent = `${t('createdAt')}: ${created} · ${t('duration')}: ${o.hours} h`;
-    d.append(b, s);
+    const created = o.created
+      ? new Date(o.created).toLocaleString()
+      : '—';
+
+    s.textContent =
+      `${t('createdAt')}: ${created} · ${t('duration')}: ${o.hours} h`;
+
+    d.append(top, s);
     $('history').append(d);
   });
 }
